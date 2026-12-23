@@ -1,0 +1,69 @@
+@model HeatResult
+@{
+    var dutyDirection = Model.DutyWatts < 0 ? "от газа к материалу" : "от материала к газу";
+}
+<dl class="summary">
+    <div class="card metric">
+        <dt>Материал на выходе</dt>
+        <dd><span id="solid-outlet">@Model.SolidOutlet.ToString("N2")</span> <small>°C</small></dd>
+        <p>Низ слоя</p>
+    </div>
+    <div class="card metric">
+        <dt>Газ на выходе</dt>
+        <dd><span id="gas-outlet">@Model.GasOutlet.ToString("N2")</span> <small>°C</small></dd>
+        <p>Верх слоя</p>
+    </div>
+    <div class="card metric">
+        <dt>Тепловая мощность</dt>
+        <dd><span id="heat-duty">@((Math.Abs(Model.DutyWatts) / 1000).ToString("N2"))</span> <small>кВт</small></dd>
+        <p>@(Model.DutyWatts == 0 ? "Теплообмен отсутствует" : dutyDirection)</p>
+    </div>
+</dl>
+<article class="card graph">
+    <div class="card-heading">
+        <h3>Температуры по высоте слоя</h3>
+        <ul class="legend">
+            <li><span class="dot solid"></span>Материал</li>
+            <li><span class="dot gas"></span>Газ</li>
+        </ul>
+    </div>
+    <canvas id="temperature-chart" role="img" aria-label="График температур материала и газа от верха до низа слоя"></canvas>
+</article>
+<article class="card graph">
+    <div class="card-heading">
+        <h3>Разность температур</h3>
+        <ul class="legend"><li><span class="dot difference"></span>Материал − газ</li></ul>
+    </div>
+    <canvas id="difference-chart" role="img" aria-label="График разности температур материала и газа"></canvas>
+</article>
+<article class="card table-card">
+    <div class="card-heading">
+        <h3 id="table-heading">Таблица температур</h3>
+        <span class="muted">Точек: @Model.Points.Count</span>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-heading">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">От верха, м</th>
+                    <th scope="col">Материал, °C</th>
+                    <th scope="col">Газ, °C</th>
+                    <th scope="col">Разность, К</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var point in Model.Points)
+                {
+                    <tr>
+                        <td>@point.Depth.ToString("0.0000")</td>
+                        <td>@point.Solid.ToString("0.0000")</td>
+                        <td>@point.Gas.ToString("0.0000")</td>
+                        <td>@point.Difference.ToString("0.0000")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="balance">Невязка теплового баланса: @Model.BalanceErrorWatts.ToString("0.##E+0") Вт</p>
+</article>
+<script id="temperature-data" type="application/json">@Json.Serialize(Model.Points)</script>
