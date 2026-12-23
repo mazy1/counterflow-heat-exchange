@@ -37,7 +37,7 @@ public sealed class CalculatorController(HeatCalculator calculator, CalculationS
         {
             var inputIsValid = ModelState
                 .Where(entry => entry.Key.StartsWith("Input.", StringComparison.OrdinalIgnoreCase))
-                .All(entry => entry.Value.Errors.Count == 0);
+                .All(entry => entry.Value?.Errors.Count is not > 0);
             return View("Index", new CalculationPage(input,
                 inputIsValid ? calculator.Calculate(input) : null, variantName));
         }
