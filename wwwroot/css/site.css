@@ -51,6 +51,12 @@ label { font-size: .81rem; font-weight: 620; }
 .button.primary { background: var(--accent); border-color: var(--accent); color: white; }
 .button.primary:hover { background: #11493f; }
 .inputs .button { width: 100%; margin-top: 5px; }
+.save-fields { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 10px; }
+.notice { border: 1px solid #a8c8bc; border-radius: 9px; background: #e0f0e9; padding: 8px 13px; margin-bottom: 12px; }
+.heading-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.heading-actions .button { margin-top: 0; }
+.saved-table th:first-child { text-align: left; }
+.saved-table tbody th { background: transparent; position: static; overflow-wrap: anywhere; }
 .validation { color: #9c2725; font-size: .82rem; }
 .validation:empty, .validation-summary-valid { display: none; }
 .value .input-validation-error { border-color: #b4433f; }

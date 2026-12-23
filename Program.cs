@@ -12,6 +12,7 @@ builder.Services.AddControllersWithViews(options =>
 });
 builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
 builder.Services.AddSingleton<HeatCalculator>();
+builder.Services.AddSingleton<CalculationStore>();
 
 var app = builder.Build();
 var culture = CultureInfo.GetCultureInfo("ru-RU");

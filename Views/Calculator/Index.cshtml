@@ -7,6 +7,10 @@
     <p>Противоток материала и газа в плотном продуваемом слое</p>
 </header>
 
+@if (TempData["Notice"] is string notice)
+{
+    <p class="notice" role="status">@notice</p>
+}
 <div class="workspace">
     <section class="card inputs" aria-labelledby="input-heading">
         <div class="card-heading">
@@ -81,6 +85,14 @@
                 <span asp-validation-for="Input.Intervals" class="validation"></span>
             </div>
             <button type="submit" class="button primary">Рассчитать</button>
+            <div class="save-fields">
+                <div class="field">
+                    <label asp-for="VariantName">Название варианта</label>
+                    <div class="value"><input asp-for="VariantName" maxlength="80" placeholder="Например, контрольный расчёт"></div>
+                    <span asp-validation-for="VariantName" class="validation"></span>
+                </div>
+                <button type="submit" asp-action="Save" class="button">Сохранить вариант</button>
+            </div>
         </form>
     </section>
 
@@ -88,8 +100,7 @@
         <h2 id="result-heading" class="section-title">Результаты расчёта</h2>
         @if (Model.Result is { } result)
         {
-            <partial name="_Results" model="result">
-            </partial>
+            <partial name="_Results" model="result" />
         }
         else
         {
